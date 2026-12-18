@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 const Aircraft3D = lazy(() => import('./Aircraft3D'))
 import Lenis from 'lenis'
+const asset=(p:string)=>`${import.meta.env.BASE_URL}${p}`
 import 'lenis/dist/lenis.css'
 
 const pages = [
@@ -52,8 +53,8 @@ function Star({ className = '', size = 14 }: {className?: string; size?: number}
 function Brand({ dark = false, size = 'md' }: { dark?: boolean; size?: 'md' | 'lg' }) {
   const h = size === 'lg' ? 'h-11' : 'h-9'
   return <span className="inline-flex items-center gap-3" role="img" aria-label="ESPYRO">
-    <img src={dark ? 'brand/mark-white.png' : 'brand/mark.png'} alt="" className={`${h} w-auto`} />
-    <img src={dark ? 'brand/word-white.png' : 'brand/word-navy.png'} alt="" className={`${size === 'lg' ? 'h-8' : 'h-[26px]'} w-auto`} />
+    <img src={asset(dark ? 'brand/mark-white.png' : 'brand/mark.png')} alt="" className={`${h} w-auto`} />
+    <img src={asset(dark ? 'brand/word-white.png' : 'brand/word-navy.png')} alt="" className={`${size === 'lg' ? 'h-8' : 'h-[26px]'} w-auto`} />
   </span>
 }
 function Feathers({ className = '' }: {className?: string}) {
@@ -172,7 +173,7 @@ function Hud() {
 function Hero({t}:{t:T}) {
   const [failed,setFailed]=useState(false)
   return <section className="relative isolate overflow-hidden bg-hangar text-white" data-flight data-hero>
-    {!failed && <img src="espyro-flight.webp" alt="" onError={()=>setFailed(true)} className="absolute inset-x-0 top-0 -z-30 h-[62%] w-full object-cover object-[80%_45%] brightness-[.85] saturate-[.8] md:inset-0 md:h-full md:object-[center_54%]" fetchPriority="high"/>}
+    {!failed && <img src={asset('espyro-flight.webp')} alt="" onError={()=>setFailed(true)} className="absolute inset-x-0 top-0 -z-30 h-[62%] w-full object-cover object-[80%_45%] brightness-[.85] saturate-[.8] md:inset-0 md:h-full md:object-[center_54%]" fetchPriority="high"/>}
     {failed && <Contours className="-z-30 text-[#365b7f]"/>}
     <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(7,22,38,.96)_0%,rgba(7,22,38,.9)_30%,rgba(7,22,38,.55)_55%,rgba(7,22,38,.05)_82%)] max-md:bg-[linear-gradient(180deg,rgba(7,22,38,.25)_0%,rgba(7,22,38,.2)_30%,rgba(10,30,51,1)_62%)]"/>
     <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-[linear-gradient(0deg,rgba(10,30,51,1),transparent)]"/>
@@ -436,7 +437,7 @@ function Briefing({t}:{t:T}) {
     <div className="relative isolate grid min-h-[230px] place-items-center overflow-hidden px-6 py-8">
       <Contours className="-z-10 opacity-[.12]"/>
       <svg aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 w-[300px] -translate-x-1/2 -translate-y-1/2" viewBox="0 0 300 300" fill="none" stroke="#16497b"><circle cx="150" cy="150" r="138" strokeOpacity=".18"/><circle cx="150" cy="150" r="104" strokeOpacity=".28" strokeDasharray="2 6"/>{Array.from({length:36},(_,i)=><path key={i} transform={`rotate(${i*10} 150 150)`} d={`M150 12v${i%9===0?14:6}`} strokeOpacity=".4"/>)}</svg>
-      <img src="brand/mark.png" alt="" className="w-[180px] drop-shadow-[0_6px_18px_rgba(22,73,123,.18)]"/>
+      <img src={asset('brand/mark.png')} alt="" className="w-[180px] drop-shadow-[0_6px_18px_rgba(22,73,123,.18)]"/>
       <p className={`${mono} mt-5 text-center`}>DI ANGKASA KITA JAYA</p>
     </div>
     <dl className="grid grid-cols-2 border-t border-chart">{facts.map(([k,v],i)=><div key={k} className={`border-chart px-4 py-3 ${i%2?'border-l':''} ${i>1?'border-t':''}`}><dt className={`${mono} text-[11px] text-[#4a6684]`}>{k}</dt><dd className="mt-1 text-sm font-semibold">{v}</dd></div>)}</dl>
@@ -445,9 +446,9 @@ function Briefing({t}:{t:T}) {
 const sponsors=[['Buaya Aerotech','sponsors/buaya-aerotech.png','h-11'],['Yub EV Shop','sponsors/yub-ev-shop.png','h-[72px]'],['Protonics','sponsors/protonics.png','h-[68px]']]
 function PartnerStrip({t}:{t:T}) {
   return <div className="mt-4 grid gap-px overflow-hidden border border-chart bg-chart sm:grid-cols-[minmax(0,.8fr)_repeat(3,minmax(0,1fr))]">
-    <div className="flex min-h-36 flex-col items-center justify-center gap-3 bg-paper px-5 py-5"><div className="flex h-[76px] items-center"><img src="brand/pens.png" alt="Politeknik Elektronika Negeri Surabaya" className="h-[68px] w-auto" loading="lazy"/></div><span className={`${mono} text-[11px] text-navy`}>HOME BASE · PENS</span></div>
+    <div className="flex min-h-36 flex-col items-center justify-center gap-3 bg-paper px-5 py-5"><div className="flex h-[76px] items-center"><img src={asset('brand/pens.png')} alt="Politeknik Elektronika Negeri Surabaya" className="h-[68px] w-auto" loading="lazy"/></div><span className={`${mono} text-[11px] text-navy`}>HOME BASE · PENS</span></div>
     {sponsors.map(([name,src,h])=><div key={name} className="flex min-h-36 flex-col items-center justify-center gap-3 bg-hangar px-5 py-5">
-      <div className="flex h-[76px] items-center"><img src={src} alt={name} className={`${h} w-auto max-w-full object-contain`} loading="lazy"/></div>
+      <div className="flex h-[76px] items-center"><img src={asset(src)} alt={name} className={`${h} w-auto max-w-full object-contain`} loading="lazy"/></div>
       <span className={`${mono} text-[11px] text-white/60`}>{t('SPONSOR','SPONSOR')} · {name.toUpperCase()}</span>
     </div>)}
   </div>
@@ -597,7 +598,7 @@ function Research({t}:{t:T}) {
       <article className="border border-chart bg-white text-navy">
         <div className={`flex flex-wrap items-center justify-between gap-2 border-b border-chart bg-[#eaf0f6] px-5 py-2.5 ${mono}`}><span className="flex items-center gap-2"><Star size={11}/>AERIAL MAPPING / ORTHOPHOTO</span><span>{t('DIVISI FIXED WING · 2025','FIXED WING DIVISION · 2025')}</span></div>
         <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.4fr_1fr]">
-          <a href="orthophoto-tarbiyah-padang.png" target="_blank" rel="noreferrer" className="relative block overflow-hidden border border-chart bg-paper"><img src="orthophoto-tarbiyah-padang.png" alt={t('Peta orthophoto Jalan Tarbiyah, Padang, hasil pemetaan UAV ESPYRO divisi Fixed Wing','Orthophoto map of Jalan Tarbiyah, Padang, produced by the ESPYRO Fixed Wing division')} className="w-full" loading="lazy"/><Corners className="text-navy"/></a>
+          <a href={asset('orthophoto-tarbiyah-padang.png')} target="_blank" rel="noreferrer" className="relative block overflow-hidden border border-chart bg-paper"><img src={asset('orthophoto-tarbiyah-padang.png')} alt={t('Peta orthophoto Jalan Tarbiyah, Padang, hasil pemetaan UAV ESPYRO divisi Fixed Wing','Orthophoto map of Jalan Tarbiyah, Padang, produced by the ESPYRO Fixed Wing division')} className="w-full" loading="lazy"/><Corners className="text-navy"/></a>
           <div><h2 className="font-display text-2xl font-semibold tracking-tight">{t('Peta orthophoto Jalan Tarbiyah, Padang','Orthophoto map of Jalan Tarbiyah, Padang')}</h2>
             <p className="mt-3 text-base leading-relaxed text-[#273e55]">{t('Peta orthophoto hasil aerial mapping wahana Fixed Wing ESPYRO di aliran sungai sekitar Jalan Tarbiyah, Padang.','An orthophoto map from aerial mapping by the ESPYRO Fixed Wing aircraft along the river near Jalan Tarbiyah, Padang.')}</p>
             <dl className="mt-5 grid border-t border-chart">{details.map(([k,v])=><div key={k} className="flex flex-wrap justify-between gap-2 border-b border-chart py-2.5 text-sm"><dt className="text-[#4a6684]">{k}</dt><dd className="font-medium">{v}</dd></div>)}</dl>
