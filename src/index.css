@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #16497b;
+  --color-hangar: #0a1e33;
+  --color-signal: #f2c900;
+  --color-paper: #f5f7fa;
+  --color-chart: #c9d4e0;
+  --color-ink: #0e1621;
+  --color-ready: #2bb673;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@keyframes sim-impact { from { r: 8; opacity: 1 } to { r: 30; opacity: 0 } }
+.sim-impact { animation: sim-impact 1.2s ease-out infinite; }
+
+/* page transition */
+.page { transition: opacity .26s ease, transform .26s ease; }
+.page-out { opacity: 0; transform: translateY(8px); }
+
+/* reveal on scroll */
+.rv { opacity: 0; transform: translateY(18px); transition-property: opacity, transform; transition-duration: .8s; transition-timing-function: cubic-bezier(.22,1,.36,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .page { transition: none; } }
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { background: var(--color-paper); color: var(--color-ink); }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
